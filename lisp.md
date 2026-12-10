@@ -161,8 +161,11 @@ Lambda račun je model izračunavanja kojeg je američki logičar Alonzo Church 
 Da bismo izračunali vrijednost nekog izraza u lambda računu, koristimo dva pravila zamjene simbola:
 - **$\alpha$-konverzija**: Ime parametara nije bitno sve dok ne dolazi do kolizije imena. Funkcija $\lambda x . x$ potpuno je jednaka funkciji $\lambda y . y$.
 - **$\beta$-redukcija**: Kada funkciju $\lambda x . M$ primijenimo na argument $N$, zamjenjujemo sva slobodna pojavljivanja varijable $x$ unutar tijela $M$ s argumentom $N$:
+
 $$(\lambda x . M)\ N \ \rightarrow_\beta \ M[x := N]$$.
+
 Na primjer, imamo lambda funkciju $\lambda x . x^2$ koja prima $x$ i kvadrira ga. Ako želimo uvrstiti broj 2 u tu funkciju, pišemo
+
 $$(\lambda x . x^2)\ 2 \ \rightarrow_\beta \ 2^2 = 4 $$
 
 
@@ -173,12 +176,18 @@ Za ovakav jezik nam se na prvi pogled čini nemoguće da je Turing-potpun. Vidim
 #### Currying
 
 Prvi problem koji imamo jest da funkcije smiju primati samo jedan ulazni parametar. Međutim, dozvoljeno je da funkcija vraća neku drugu funkciju, tako da samo možemo napraviti funkciju koja prima jedan argument, vraća funkciju koja prima drugi argument i nešto vraća. Na primjer, za funkciju zbrajanja dva broja $x$ i $y$ pisali bi
+
 $$ZBROJI := \lambda x . \lambda y . x + y$$
+
 Taj se postupak naziva currying. Primijetimo da ako nam treba više od dva ulazna parametra, samo ponovimo isti postupak. Kada tu funkciju pozovemo s dva argumenta, npr. $ZBROJI 3 5$, izvršavaju se dvije uzastopne $\beta$-redukcije:
 1. Prvi poziv uvrštava $x = 3$ i vraća novu funkciju
+
 $$(\lambda x . \lambda y . x + y)\ 3 \ 5 \ \rightarrow_\beta \ (\lambda y . 3 + y) 5$$
+
 2. Drugi poziv uvrštava $y = 5$ i daje konačan rezultat
+
 $$(\lambda y . 3 + y) \ 5 \ \rightarrow_\beta \ 3 + 5 = 8$$
+
 Radi boljeg objašnjenja, ovako bi to izgledalo u Pythonu
 ```python
 zbroj = lambda x: lambda y: x + y
@@ -193,6 +202,7 @@ Sljedeće želimo uvesti boolean vrijednosti `true` i `false`. Churchova ideja b
 (if (boolean) (izraz1) (izraz2))
 ```
 Ako je boolean koji smo poslali u funkciju istinit, program će izvršit prvi izraz. Ako je neistinit, izvršit će se drugi izraz. Zato je ideja bila da $TRUE$ bude funkcija koja prima dva argumenta i vraća prvi, dok je $FALSE$ funkcija koja prima dva argumenta i vraća drugi.
+
 $$\text{TRUE} := \lambda x y . x \newline \text{FALSE} := \lambda x y . y $$
 
 #### Logički operatori
@@ -201,17 +211,31 @@ Primjera radi, definirat ćemo logički operator `not` i pokazati da je ispravan
 Operator `not` svakako mora biti funkcija koja prima neki boolean i vraća suprotno od njega. Ovdje možemo iskoristiti ideju kojom smo definirali Churchove booleane - možemo zamisliti operator `not` kao `if` koji ako je uvjet `true` vraća `false`, a ako je uvjet `false` vraća `true`.
 ```lisp
 (if (boolean) FALSE TRUE)
+
 ```
+
 $$\text{NOT} := \lambda p . p \text{FALSE} \text{TRUE}$$
+
 1. Slučaj:
-$$\text{NOT} \text{TRUE} = \text{FALSE} \newline$$
-$$\text{NOT}\ \text{TRUE} = (\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{TRUE} \newline$
-$$(\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{TRUE} \ \rightarrow_\beta \ \text{TRUE}\ \text{FALSE}\ \text{TRUE} \newline$$
-$$\text{TRUE}\ \text{FALSE}\ \text{TRUE} = (\lambda x y . x)\ \text{FALSE}\ \text{TRUE} \newline$$
-$$(\lambda x y . x)\ \text{FALSE}\ \text{TRUE} \ \rightarrow_\beta \ \text{FALSE} \newline$$
+
+$$
+\begin{aligned}
+\text{NOT} \text{TRUE} = \text{FALSE} \\
+\text{NOT}\ \text{TRUE} = (\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{TRUE} \\
+(\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{TRUE} \ \rightarrow_\beta \ \text{TRUE}\ \text{FALSE}\ \text{TRUE} \\
+\text{TRUE}\ \text{FALSE}\ \text{TRUE} = (\lambda x y . x)\ \text{FALSE}\ \text{TRUE} \\
+(\lambda x y . x)\ \text{FALSE}\ \text{TRUE} \ \rightarrow_\beta \ \text{FALSE} \\
+\end{aligned}
+$$
+
 2. Slučaj:
-$$\text{NOT}\ \text{FALSE} = \text{TRUE} \newline$$
-$$\text{NOT}\ \text{FALSE} = (\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{FALSE} \newline$$
-$$(\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{FALSE} \ \rightarrow_\beta \ \text{FALSE}\ \text{FALSE}\ \text{TRUE} \newline$$
-$$\text{FALSE}\ \text{FALSE}\ \text{TRUE} = (\lambda x y . y)\ \text{FALSE}\ \text{TRUE} \newline$$
-$$(\lambda x y . y)\ \text{FALSE}\ \text{TRUE} \ \rightarrow_\beta \ \text{TRUE}$$
+
+$$
+\begin{aligned}
+\text{NOT}\ \text{FALSE} = \text{TRUE} \\
+\text{NOT}\ \text{FALSE} = (\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{FALSE} \\
+(\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{FALSE} \ \rightarrow_\beta \ \text{FALSE}\ \text{FALSE}\ \text{TRUE} \\
+\text{FALSE}\ \text{FALSE}\ \text{TRUE} = (\lambda x y . y)\ \text{FALSE}\ \text{TRUE} \\
+(\lambda x y . y)\ \text{FALSE}\ \text{TRUE} \ \rightarrow_\beta \ \text{TRUE}
+\end{aligned}
+$$
