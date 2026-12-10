@@ -193,7 +193,7 @@ Sljedeće želimo uvesti boolean vrijednosti `true` i `false`. Churchova ideja b
 (if (boolean) (izraz1) (izraz2))
 ```
 Ako je boolean koji smo poslali u funkciju istinit, program će izvršit prvi izraz. Ako je neistinit, izvršit će se drugi izraz. Zato je ideja bila da $TRUE$ bude funkcija koja prima dva argumenta i vraća prvi, dok je $FALSE$ funkcija koja prima dva argumenta i vraća drugi.
-$$\text{TRUE} := \lambda x y . x \\ \text{FALSE} := \lambda x y . y $$
+$$\text{TRUE} := \lambda x y . x \newline \text{FALSE} := \lambda x y . y $$
 
 #### Logički operatori
 
@@ -204,14 +204,14 @@ Operator `not` svakako mora biti funkcija koja prima neki boolean i vraća supro
 ```
 $$\text{NOT} := \lambda p . p \text{FALSE} \text{TRUE}$$
 1. Slučaj:
-$$\text{NOT} \text{TRUE} = \text{FALSE} \\$$
-$$\text{NOT}\ \text{TRUE} = (\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{TRUE} \\$$
-$$(\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{TRUE} \ \rightarrow_\beta \ \text{TRUE}\ \text{FALSE}\ \text{TRUE} \\$$
-$$\text{TRUE}\ \text{FALSE}\ \text{TRUE} = (\lambda x y . x)\ \text{FALSE}\ \text{TRUE} \\$$
-$$(\lambda x y . x)\ \text{FALSE}\ \text{TRUE} \ \rightarrow_\beta \ \text{FALSE} \\$$
+$$\text{NOT} \text{TRUE} = \text{FALSE} \newline$$
+$$\text{NOT}\ \text{TRUE} = (\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{TRUE} \newline$
+$$(\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{TRUE} \ \rightarrow_\beta \ \text{TRUE}\ \text{FALSE}\ \text{TRUE} \newline$$
+$$\text{TRUE}\ \text{FALSE}\ \text{TRUE} = (\lambda x y . x)\ \text{FALSE}\ \text{TRUE} \newline$$
+$$(\lambda x y . x)\ \text{FALSE}\ \text{TRUE} \ \rightarrow_\beta \ \text{FALSE} \newline$$
 2. Slučaj:
-$$\text{NOT}\ \text{FALSE} = \text{TRUE} \\$$
-$$\text{NOT}\ \text{FALSE} = (\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{FALSE} \\$$
-$$(\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{FALSE} \ \rightarrow_\beta \ \text{FALSE}\ \text{FALSE}\ \text{TRUE} \\$$
-$$\text{FALSE}\ \text{FALSE}\ \text{TRUE} = (\lambda x y . y)\ \text{FALSE}\ \text{TRUE} \\$$
+$$\text{NOT}\ \text{FALSE} = \text{TRUE} \newline$$
+$$\text{NOT}\ \text{FALSE} = (\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{FALSE} \newline$$
+$$(\lambda p . p\ \text{FALSE}\ \text{TRUE})\ \text{FALSE} \ \rightarrow_\beta \ \text{FALSE}\ \text{FALSE}\ \text{TRUE} \newline$$
+$$\text{FALSE}\ \text{FALSE}\ \text{TRUE} = (\lambda x y . y)\ \text{FALSE}\ \text{TRUE} \newline$$
 $$(\lambda x y . y)\ \text{FALSE}\ \text{TRUE} \ \rightarrow_\beta \ \text{TRUE}$$
