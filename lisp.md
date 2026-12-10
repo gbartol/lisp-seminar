@@ -239,3 +239,10 @@ $$
 (\lambda x y . y)\ \text{FALSE}\ \text{TRUE} \ \rightarrow_\beta \ \text{TRUE}
 \end{aligned}
 $$
+
+## Literatura
+1. Majorinc, Kazimir. *Moćan koliko je god moguće: glavne ideje Lispa u McCarthyjevom periodu*
+2. Seibel, Peter. *Practical Common Lisp*
+3. Pitman, Kent. *Common Lisp HyperSpec*
+4. Barendregt, Henk i Erik Barendsen. *Introduction to Lambda Calculus*
+5. Čačić, Vedran. *Dokumentacija za vepar 2*
