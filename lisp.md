@@ -153,10 +153,11 @@ Iako ovu značajku danas ima gotovo svaki moderan jezik (Python ju je dobio 1994
 
 ### Uvod i definicije
 
-Lambda račun je model izračunavanja kojeg je američki logičar Alonzo Church razvio 1930-ih. Postoje tri osnovna pravila kojima gradimo sve *lambda-izraze*:
-1. **Varijabla** $x$ je važeći lambda-izraz.
-2. **Apstrakcija** je lambda-izraz $ \lambda x.M $. Simbol $ \lambda $ označava početak funkcije, $ x $ je njen ulazni argument, a $ M $ je tijelo funkcije.
-3. **Aplikacija** je lambda-izraz $ M N $ gdje su $ M $ i $ N $ lambda-izrazi (poziv funkcije $M$ s argumentom $N$).
+Lambda račun je formalni model izračunavanja kojeg je američki logičar Alonzo Church razvio 1930-ih. Neka abecedu čine lijeva i desna zagrada, simbol $\lambda$, točka i prebrojivo beskonačan skup varijabli $V$. Skup svih **$\lambda$-izraza** ($\lambda$-terma) $\Lambda$ definira se induktivno kao najmanji skup za koji vrijedi:
+
+1. **Varijabla:** Svaka varijabla $x \in V$ je $\lambda$-izraz ($x \in \Lambda$).
+2. **Apstrakcija:** Ako su $x \in V$ i $M \in \Lambda$, tada je $(\lambda x . M) \in \Lambda$.
+3. **Aplikacija:** Ako su $M \in \Lambda$ i $N \in \Lambda$, tada je $(M\ N) \in \Lambda$.
 
 Da bismo izračunali vrijednost nekog izraza u lambda računu, koristimo dva pravila zamjene simbola:
 - **$\alpha$-konverzija**: Ime parametara nije bitno sve dok ne dolazi do kolizije imena. Funkcija $\lambda x . x$ potpuno je jednaka funkciji $\lambda y . y$.
