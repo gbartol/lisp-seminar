@@ -24,9 +24,10 @@ def lisp(lex):
         elif znak in "'()":
             yield lex.literal(T)
         elif znak.isdecimal():
-            lex * (lambda z: z.isdecimal or z == ".")
+            lex * (lambda z: z.isdecimal() or z == ".")
             yield lex.token(T.BROJ)
         else:
+            lex * (lambda z: z.isalpha() or z == "-")
             yield lex.token(T.SIMBOL)
 
 #### BKG
@@ -46,7 +47,6 @@ class P(Parser):
         return Program(izrazi)
 
     def izraz(p):
-        izraz = []
         if p >= T.APOSTROF:
             return Izraz([T.APOSTROF, p.izraz()])
         elif p >= T.LZAGRADA:
@@ -64,19 +64,15 @@ class Program(AST):
     izrazi: list
 
     def izvrši(self):
-        for izraz in izrazi:
+        for izraz in self.izrazi:
             izraz.izvrši()
 
 class Izraz(AST):
     izraz: list
 
-    def evaluiraj():
-        glava, argumenti = self.izraz
-
-        funkcija = implementirane_funkcije[glava]
-        return funkcija(el.izvrši() for el in argumenti)
-
     def vrijednost(self):
+        if self.izraz and self.izraz[0] is T.APOSTROF:
+            return ["quote", self.izraz[1].vrijednost()]
         return [el.vrijednost() for el in self.izraz]
 
     def izvrši(self):
@@ -84,8 +80,8 @@ class Izraz(AST):
             return []
 
         glava, *argumenti = self.izraz
-        if glava ^ T.APOSTROF:
-            return argumenti.vrijednost()
+        if glava is T.APOSTROF:
+            return argumenti[0].vrijednost()
 
         funkcija = glava.izvrši()
         vrijednosti = [el.izvrši() for el in argumenti]
@@ -94,8 +90,8 @@ class Izraz(AST):
 
 implementirane_funkcije = {
     "+": sum,
-    "-": lambda *brojevi: brojevi[0] - sum(brojevi[1:]),
+    "-": lambda brojevi: brojevi[0] - sum(brojevi[1:]),
     "*": prod,
-    "/": lambda *brojevi: brojevi[0] / prod(brojevi[1:]),
+    "/": lambda brojevi: brojevi[0] / prod(brojevi[1:]),
     "print": lambda vrijednosti: print(*vrijednosti),
 }
