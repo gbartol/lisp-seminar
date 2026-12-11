@@ -172,7 +172,7 @@ $$(\lambda x . x^2)\ 2 \ \rightarrow_\beta \ 2^2 = 4 $$
 
 ### Uvođenje funkcionalnosti
 
-Za ovakav jezik nam se na prvi pogled čini nemoguće da je Turing-potpun. Vidimo da nema grananja, logičkih operatora, petlji, pa čak ni brojeva. Međutim, pokazalo se da je ovaj model izračunavanja Turing-potpun (Church-Turingova teza). U nastavku ćemo uvoditi neke ključne funkcionalnosti korak po korak.
+Za ovakav jezik nam se na prvi pogled čini nemoguće da je Turing-potpun. Vidimo da nema grananja, logičkih operatora, petlji, pa čak ni brojeva. Međutim, pokazalo se da je ovaj model izračunavanja Turing-potpun. U nastavku ćemo uvoditi neke ključne funkcionalnosti korak po korak.
 
 #### Currying
 
